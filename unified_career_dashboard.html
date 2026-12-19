@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faizan AI Career Intelligence Hub</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --fg: #f0f0f5;
+      --card: #14141a;
+      --card-hover: #1c1c24;
+      --border: #2a2a3a;
+      --accent: #00d4aa;
+      --accent-glow: rgba(0, 212, 170, 0.12);
+      --muted: #7a7a8e;
+      --success: #00d4aa;
+      --warning: #ffb800;
+      --danger: #ff4757;
+      --sidebar-w: 280px;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* --- Sidebar --- */
+    aside {
+      width: var(--sidebar-w);
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.5rem;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--accent), #00a37f);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .brand span { font-weight: 700; font-size: 1.1rem; }
+
+    .nav-group { margin-bottom: 2rem; }
+    .nav-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.75rem; display: block; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      margin-bottom: 0.1rem;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--fg);
+      background: var(--card);
+    }
+    .nav-link.active {
+      border-left: 3px solid var(--accent);
+      background: rgba(0, 212, 170, 0.08);
+    }
+
+    /* --- Main Content --- */
+    main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 3rem max(2rem, env(safe-area-inset-right, 0px));
+      max-width: 1280px;
+    }
+
+    header { margin-bottom: 3rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    h1 { font-size: 2.2rem; font-weight: 800; margin: 0; letter-spacing: -0.02em; line-height: 1.2; }
+    .lead { color: var(--muted); font-size: 1rem; margin-top: 0.3rem; }
+
+    /* --- Dashboard Grid --- */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .col-full { grid-column: span 12; }
+    .col-half { grid-column: span 6; }
+    .col-third { grid-column: span 4; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .card:hover { border-color: var(--muted); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 1.25rem 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-pill {
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .status-applied { background: rgba(0, 212, 170, 0.12); color: var(--success); border: 1px solid rgba(0, 212, 170, 0.25); }
+    .status-wishlist { background: rgba(0, 212, 170, 0.1); color: var(--accent); border: 1px solid rgba(0, 212, 170, 0.2); }
+    .status-screening { background: rgba(255, 184, 0, 0.12); color: var(--warning); border: 1px solid rgba(255, 184, 0, 0.25); }
+    .status-interview { background: rgba(255, 71, 87, 0.12); color: var(--danger); border: 1px solid rgba(255, 71, 87, 0.25); }
+    .status-offer { background: rgba(100, 181, 255, 0.12); color: #64b5ff; border: 1px solid rgba(100, 181, 255, 0.25); }
+    .status-rejected { background: rgba(255, 255, 255, 0.08); color: var(--muted); border: 1px solid rgba(255,255,255,0.15); }
+    .status-closed { background: rgba(100, 100, 100, 0.08); color: var(--muted); border: 1px solid rgba(100,100,100,0.15); }
+
+    /* --- Action Buttons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      transition: all 0.2s;
+      gap: 0.5rem;
+      line-height: 1;
+    }
+    .btn:hover { background: var(--card-hover); border-color: var(--muted); }
+    .btn-primary { background: var(--accent); color: var(--bg); border: none; }
+    .btn-primary:hover { background: #00eab7; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,212,170,0.3); }
+    .btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+    .btn-outline:hover { background: rgba(0,212,170,0.08); }
+
+    /* --- Templates --- */
+    .template {
+      background: #0d0d13;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+      position: relative;
+    }
+    .copy-button {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      padding: 4px 8px;
+      font-size: 0.65rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-button:hover { color: var(--fg); border-color: var(--muted); }
+
+    /* --- Checklist --- */
+    .checklist { list-style: none; padding: 0; margin: 0; }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 17px;
+      height: 17px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-box.done { border-color: var(--success); background: var(--success); position: relative; }
+    .check-box.done::after { content: '✓'; position: absolute; color: white; font-size: 11px; left: 3px; top: -1px; }
+    .check-box:hover { border-color: var(--muted); }
+
+    /* --- Job Platform Cards --- */
+    .platform-card {
+      background: linear-gradient(135deg, var(--card), var(--card-hover));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .platform-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+    .platform-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      flex-shrink: 0;
+    }
+    .linkedin { background: #0077b5; color: white; }
+    .indeed { background: #ff7f00; color: white; }
+    .gulf { background: #dd0031; color: white; }
+    .naukrigulf { background: #833ab4; color: white; }
+    .seek { background: #ffb400; color: #111; }
+
+    .platform-link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .platform-link-row span { color: var(--muted); font-size: 0.8rem; }
+
+    .platform-footer {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    /* --- Market Opportunities --- */
+    .opp-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 1rem;
+      transition: border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .opp-card:hover { border-color: var(--accent); }
+
+    .opp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    .opp-title { font-weight: 700; font-size: 0.95rem; margin: 0; }
+    .opp-company { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-top: 0.25rem; }
+    .opp-focus { font-size: 0.75rem; color: var(--muted); margin: 0.5rem 0; }
+
+    /* --- Networking Hub --- */
+    .network-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .network-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .network-name { font-weight: 700; font-size: 0.95rem; }
+    .network-company { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+    .network-link { color: var(--accent); text-decoration: none; font-size: 0.82rem; }
+
+    /* --- Responsive --- */
+    @media (max-width: 1024px) {
+      aside { width: 80px; padding: 2rem 1rem; }
+      .brand span, .nav-label, .nav-link span { display: none; }
+      main { margin-left: 80px; }
+      .col-half, .col-third { grid-column: span 12; }
+    }
+
+    @media (max-width: 640px) {
+      aside { width: 60px; padding: 1.5rem 0.75rem; }
+      main { margin-left: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside>
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <span>Career Hub</span>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <span class="nav-label">Command Center</span>
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#engine" class="nav-link">Engine Logic</a>
+        <a href="#discover" class="nav-link">Discovery Feed</a>
+        <a href="#tracker" class="nav-link">Tracker</a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-label">Resources</span>
+        <a href="#networking" class="nav-link">Networking Hub</a>
+        <a href="#platforms" class="nav-link">Job Platforms</a>
+        <a href="#workflow" class="nav-link">Application Workflow</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <header id="overview">
+      <div class="badge">Session Active: Dec 16, 2026</div>
+      <h1>Faizan AI Career Intelligence Hub</h1>
+      <p class="lead">Personal Intelligence System for Cloud &amp; DevOps Strategy</p>
+    </header>
+
+    <div class="dashboard-grid">
+
+      <!-- Overview Card -->
+      <div class="card col-half" id="overview-card">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Dashboard Overview
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div class="card" style="background: rgba(0,212,170,0.03); border-color: rgba(0,212,170,0.1); padding: 1rem;">
+            <div style="font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem;">Matching Weights</div>
+            <div style="font-size: 0.75rem; display: flex; flex-direction: column; gap: 0.3rem;">
+              <div style="display:flex; justify-content: space-between;"><span>Technical</span><span>35%</span></div>
+              <div style="display:flex; justify-content: space-between;"><span>Experience</span><span>20%</span></div>
+              <div style="display:flex; justify-content: space-between;"><span>Role/Seniority</span><span>15%</span></div>
+              <div style="display:flex; justify-content: space-between;"><span>Cloud/Platform</span><span>10%</span></div>
+              <div style="display:flex; justify-content: space-between;"><span>Location</span><span>10%</span></div>
+            </div>
+          </div>
+          <div class="card" style="background: rgba(0,212,170,0.03); border-color: rgba(0,212,170,0.1); padding: 1rem;">
+            <div style="font-size: 0.7rem; color: var(--success); font-weight: 700; margin-bottom: 0.5rem;">Local Data Policy</div>
+            <p style="font-size: 0.7rem; color: var(--muted); margin: 0;">100% offline — No third-party API calls. Application history stored in <code>data/applications.csv</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Architecture -->
+      <div class="card col-half" id="engine">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+          System Architecture &amp; Core Logic
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-around; padding: 1.5rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 1rem 0;">
+          <div style="text-align: center;">
+            <div style="width: 50px; height: 50px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: grid; place-items: center; color: var(--accent); font-size: 0.8rem;">CJ</div>
+            <div style="font-size: 0.65rem; color: var(--muted); margin-top: 4px;">Candidate.json</div>
+          </div>
+          <svg style="width: 30px; height: 30px; stroke: var(--border);" viewBox="0 0 24 24"><path d="M12 12v4M12 12h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M12 12L4.93 4.93"></path></svg>
+          <div style="text-align: center;">
+            <div style="width: 50px; height: 50px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: grid; place-items: center; color: var(--accent); font-size: 0.8rem;">MCE</div>
+            <div style="font-size: 0.65rem; color: var(--muted); margin-top: 4px;">Matcher Engine</div>
+          </div>
+          <svg style="width: 30px; height: 30px; stroke: var(--border);" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"></path></svg>
+          <div style="text-align: center;">
+            <div style="width: 50px; height: 50px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: grid; place-items: center; color: var(--success); font-size: 0.8rem;">CS</div>
+            <div style="font-size: 0.65rem; color: var(--muted); margin-top: 4px;">Tracker.csv</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-top: 1rem;">
+          <div class="card" style="background: rgba(0,255,255,0.02); border-color: rgba(0,255,255,0.05); padding: 1rem;">
+            <div style="font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.4rem;">Scoring Breakdown</div>
+            <div style="font-size: 0.75rem; line-height: 1.5;">
+              <div style="display:flex; justify-content: space-between; margin-bottom: 0.3rem;"><span>Technical Skills</span><span>35%</span></div>
+              <div style="display:flex; justify-content: space-between; margin-bottom: 0.3rem;"><span>Verified Experience</span><span>20%</span></div>
+              <div style="display:flex; justify-content: space-between; margin-bottom: 0.3rem;"><span>Role/Seniority</span><span>15%</span></div>
+              <div style="display:flex; justify-content: space-between; margin-bottom: 0.3rem;"><span>Cloud/Platform</span><span>10%</span></div>
+              <div style="display:flex; justify-content: space-between; margin-bottom: 0.3rem;"><span>Location/Eligibility</span><span>10%</span></div>
+              <div style="display:flex; justify-content: space-between;"><span>Job Freshness</span><span>10%</span></div>
+            </div>
+          </div>
+          <div class="card" style="background: rgba(0,255,255,0.02); border-color: rgba(0,255,255,0.05); padding: 1rem;">
+            <div style="font-size: 0.7rem; color: var(--success); font-weight: 700; margin-bottom: 0.4rem;">Policy</div>
+            <p style="font-size: 0.7rem; color: var(--muted); margin: 0;">All matching is deterministic, rule-based. No AI/LLM used for scoring. Your CSV data never leaves your machine.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application Tracker -->
+      <div class="card col-full" id="tracker">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="var(--success)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          Active Pipelines
+        </div>
+
+        <div class="table-container" style="overflow-x: auto; margin-top: 1rem;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+            <thead>
+              <tr style="text-align: left; color: var(--muted); border-bottom: 1px solid var(--border);">
+                <th style="padding: 0.75rem; font-weight: 600;">Company</th>
+                <th style="padding: 0.75rem; font-weight: 600;">Role</th>
+                <th style="padding: 0.75rem; font-weight: 600;">Status</th>
+                <th style="padding: 0.75rem; font-weight: 600;">Location</th>
+                <th style="padding: 0.75rem; font-weight: 600;">Date Applied</th>
+                <th style="padding: 0.75rem; font-weight: 600;">Next Step</th>
+                <th style="padding: 0.75rem; font-weight: 600;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-body"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 1rem; font-size: 0.75rem; color: var(--muted);">
+          CSV: <code>data/applications.csv</code> | Status flow: Wishlist → Applied → Screening → Interview → Offer → Rejected → Closed
+        </div>
+      </div>
+
+      <!-- Job Platform Links -->
+      <div class="card col-full" id="platforms">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          Job Platform Search Hub
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <!-- LinkedIn -->
+          <div class="platform-card">
+            <div class="platform-icon linkedin">IN</div>
+            <h4 style="font-size: 1rem; margin: 0 0 0.75rem 0;">LinkedIn Jobs</h4>
+            <div class="platform-link-row">
+              <span>UAE DevOps/Cloud</span>
+              <a href="https://www.linkedin.com/jobs/search?keywords=DevOps%20Engineer%20UAE&location=United%20Arab%20Emirates&locationId=&f_WT=2" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>NZ Cloud/DevOps</span>
+              <a href="https://www.linkedin.com/jobs/search?keywords=Cloud%20Engineer%20New%20Zealand&location=New%20Zealand&locationId=&f_WT=2" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>Senior DevOps</span>
+              <a href="https://www.linkedin.com/jobs/search?keywords=Senior%20DevOps%20Engineer&location=UAE&locationId=&f_WT=2" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-footer">
+              Your Profile: <a href="https://linkedin.com/in/muhammad-faizan-dev0ps" target="_blank" style="color: var(--accent); text-decoration: underline;">linkedin.com/in/muhammad-faizan-dev0ps</a>
+            </div>
+          </div>
+
+          <!-- Indeed -->
+          <div class="platform-card">
+            <div class="platform-icon indeed">ID</div>
+            <h4 style="font-size: 1rem; margin: 0 0 0.75rem 0;">Indeed Jobs</h4>
+            <div class="platform-link-row">
+              <span>UAE DevOps</span>
+              <a href="https://ae.indeed.com/q-devops-engineer-l-uae-jobs.html" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>Dubai DevOps</span>
+              <a href="https://ae.indeed.com/q-devops-engineer-l-dubai-jobs.html" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>Senior DevOps UAE</span>
+              <a href="https://ae.indeed.com/q-senior-devops-engineer-l-uae-jobs.html" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>NZ Cloud Engineer</span>
+              <a href="https://nz.indeed.com/q-cloud-engineer-jobs.html" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-footer">
+              Recent listings: 200+ DevOps Engineer roles in UAE | 100+ Cloud Engineer roles in NZ
+            </div>
+          </div>
+
+          <!-- Naukrigulf -->
+          <div class="platform-card">
+            <div class="platform-icon naukrigulf">NG</div>
+            <h4 style="font-size: 1rem; margin: 0 0 0.75rem 0;">Naukrigulf</h4>
+            <div class="platform-link-row">
+              <span>DevOps UAE</span>
+              <a href="https://www.naukrigulf.com/devops-jobs-in-uae" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>Senior DevOps UAE</span>
+              <a href="https://www.naukrigulf.com/senior-devops-engineer-jobs-in-uae" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>Infrastructure Abu Dhabi</span>
+              <a href="https://www.naukrigulf.com/infrastructure-engineer-jobs-in-abu-dhabi-uae-in-dicetek-llc-6-to-12-years-m-cd-41691-jid-051126000142" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">View</a>
+            </div>
+            <div class="platform-link-row">
+              <span>Cloud DevOps Platinus</span>
+              <a href="https://www.naukrigulf.com/cloud-devops-engineer-jobs-in-dubai-uae-in-platinus-technologies-2-to-5-years-n-cd-20010126-jid-191126500510" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">View</a>
+            </div>
+            <div class="platform-footer">
+              230+ Cloud &amp; DevOps vacancies in UAE | Focus: AWS, Kubernetes, Terraform, CI/CD
+            </div>
+          </div>
+
+          <!-- Seek.co.nz -->
+          <div class="platform-card">
+            <div class="platform-icon seek">SK</div>
+            <h4 style="font-size: 1rem; margin: 0 0 0.75rem 0;">Seek.co.nz</h4>
+            <div class="platform-link-row">
+              <span>DevOps NZ</span>
+              <a href="https://www.seek.co.nz/devops-engineer-jobs/in-Mount-Wellington-Auckland" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>Cloud Engineer NZ</span>
+              <a href="https://www.seek.co.nz/senior-cloud-engineer-jobs" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-link-row">
+              <span>Remote DevOps NZ</span>
+              <a href="https://www.seek.co.nz/devops-remote-jobs" target="_blank" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.7rem;">Search</a>
+            </div>
+            <div class="platform-footer">
+              150+ remote DevOps roles | Focus: Azure, Terraform, CI/CD pipelines
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Networking Hub -->
+      <div class="card col-full" id="networking">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          Strategic HR Networking
+        </div>
+
+        <div style="display: grid; gap: 1.25rem; margin-top: 1rem;">
+          <div class="network-card">
+            <div class="network-header">
+              <div style="font-weight: 700; font-size: 0.95rem;">Sabir Hussain</div>
+              <a href="https://linkedin.com/in/sabir-hussain-727b5759" target="_blank" class="network-link">View Profile</a>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem;">Group TA @ Albatha (UAE)</div>
+            <div class="template" style="margin-top: 0.75rem;">
+              <button class="copy-button">Copy</button>
+              <div style="user-select: all;">Hi Sabir, I'm following Albatha's growth in Abu Dhabi. As a CKA certified Cloud Engineer with 3x AWS certs, I'd love to connect regarding your current DevOps openings.</div>
+            </div>
+          </div>
+
+          <div class="network-card">
+            <div class="network-header">
+              <div style="font-weight: 700; font-size: 0.95rem;">Catherine Larsen</div>
+              <a href="https://linkedin.com/in/catherine-larsen-3b53b593" target="_blank" class="network-link">View Profile</a>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem;">Talent @ Tracksuit (NZ)</div>
+            <div class="template" style="margin-top: 0.75rem;">
+              <button class="copy-button">Copy</button>
+              <div style="user-select: all;">Hi Catherine, checking in on the Senior SRE role at Tracksuit. I specialize in AWS/Kubernetes reliability and multi-env automation. Would love to connect.</div>
+            </div>
+          </div>
+
+          <div class="network-card">
+            <div class="network-header">
+              <div style="font-weight: 700; font-size: 0.95rem;">Rachel Eggers</div>
+              <a href="https://linkedin.com/in/rachel-eggers" target="_blank" class="network-link">View Profile</a>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem;">Tribe Tech (NZ)</div>
+            <div class="template" style="margin-top: 0.75rem;">
+              <button class="copy-button">Copy</button>
+              <div style="user-select: all;">Hi Rachel, interested in Tribe Tech's cloud migration projects. AWS and Azure migration experience with CI/CD pipeline design. Would love to connect about open roles.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--muted);">
+          <strong>Pro tip:</strong> Personalize each note with a specific reference to the company's projects or recent blog posts. Mention your CKA certification and AWS expertise upfront.
+        </div>
+      </div>
+
+      <!-- Global Market Opportunities -->
+      <div class="card col-full" id="discover">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="var(--warning)" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          Global Market Opportunities
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <!-- Asaary -->
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <p class="opp-title">DevOps &amp; Cloud Infra</p>
+                <p class="opp-company">Asaary (Dubai, UAE)</p>
+              </div>
+              <span class="status-pill" style="background: #38bdf822; color: var(--accent);">16k–26k AED</span>
+            </div>
+            <p class="opp-focus">Focus: Security Hardening &amp; Automation</p>
+            <a href="https://asaary.ae/careers" target="_blank" class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Apply Now</a>
+          </div>
+
+          <!-- Tracksuit -->
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <p class="opp-title">Senior Site Reliability Eng.</p>
+                <p class="opp-company">Tracksuit (Auckland, NZ)</p>
+              </div>
+              <span class="status-pill" style="background: #10b98122; color: var(--success);">150k–190k NZD</span>
+            </div>
+            <p class="opp-focus">Focus: Global Scale Reliability</p>
+            <a href="https://www.gotracksuit.com/careers" target="_blank" class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Apply Now</a>
+          </div>
+
+          <!-- Avanade -->
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <p class="opp-title">Microsoft DevOps Support</p>
+                <p class="opp-company">Avanade (Dubai, UAE)</p>
+              </div>
+              <span class="status-pill" style="background: #38bdf822; color: var(--accent);">35k–55k AED</span>
+            </div>
+            <p class="opp-focus">Focus: Azure-focused infrastructure and release management</p>
+            <a href="https://www.avanade.com/ae-en/careers.html" target="_blank" class="btn btn-primary" style="width: 100%; padding: 0.6rem;">View Roles</a>
+          </div>
+
+          <!-- QuantumPulse -->
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <p class="opp-title">Cloud &amp; DevOps Eng.</p>
+                <p class="opp-company">QuantumPulse (Sharjah, UAE)</p>
+              </div>
+              <span class="status-pill" style="background: #38bdf822; color: var(--accent);">20k–35k AED</span>
+            </div>
+            <p class="opp-focus">Focus: Multi-cloud environments</p>
+            <a href="https://www.quantumpulse.tech/careers" target="_blank" class="btn btn-primary" style="width: 100%; padding: 0.6rem;">View Roles</a>
+          </div>
+
+          <!-- ASB Bank -->
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <p class="opp-title">Platform Engineer</p>
+                <p class="opp-company">ASB Bank (Auckland, NZ)</p>
+              </div>
+              <span class="status-pill" style="background: #10b98122; color: var(--success);">150k–190k NZD</span>
+            </div>
+            <p class="opp-focus">Focus: AWS platform engineering, hybrid cloud</p>
+            <a href="https://careers.asb.co.nz" target="_blank" class="btn btn-primary" style="width: 100%; padding: 0.6rem;">View Roles</a>
+          </div>
+
+          <!-- Datacom -->
+          <div class="opp-card">
+            <div class="opp-header">
+              <div>
+                <p class="opp-title">DevOps Engineer</p>
+                <p class="opp-company">Datacom (Auckland, NZ)</p>
+              </div>
+              <span class="status-pill" style="background: #ffb80022; color: var(--warning);">130k–170k NZD</span>
+            </div>
+            <p class="opp-focus">Focus: AWS, CI/CD, Kubernetes</p>
+            <a href="https://www.datacom.co.nz/careers" target="_blank" class="btn btn-primary" style="width: 100%; padding: 0.6rem;">View Roles</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application Workflow Checklist -->
+      <div class="card col-full" id="workflow">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          Professional Application Workflow
+        </div>
+
+        <div class="checklist" style="margin-top: 1rem;">
+          <div class="checklist-item">
+            <div class="check-box done"></div>
+            <div><span><b>1.</b> Match: Score posting text against verified profile using <code>python3 main.py match</code></span></div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box done"></div>
+            <div><span><b>2.</b> Draft: Generate tailored cover letter from verified experience bullets using <code>python3 main.py cover</code></span></div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <div><span><b>3.</b> Network: Find hiring manager on LinkedIn and send personalized note (see Networking Hub)</span></div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <div><span><b>4.</b> Track: Update your local tracker once application is submitted manually.</span></div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <div><span><b>5.</b> Follow-up: Set reminder to follow up after 7 days if no response.</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--muted);">
+          <strong>Workflow:</strong> Each step is manual and offline. No auto-apply, no scraping, no third-party API calls. All data stays on your machine.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // Tracker data embedded from applications.csv
+    const trackerData = [
+      { id: 1, date_applied: "2026-12-16", company: "Cloud Corp", role: "DevOps Engineer", location: "Abu Dhabi, UAE", url: "https://example.com/job", status: "Applied", salary_note: "", next_step: "Waiting for HR screen", notes: "" }
+    ];
+
+    // Initialize tracker table
+    document.addEventListener('DOMContentLoaded', () => {
+      const table = document.getElementById('tracker-body');
+      if (!table) return;
+
+      trackerData.forEach(app => {
+        const statusClass = `status-${app.status.toLowerCase().replace(' ', '-')}` || 'status-wishlist';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="padding: 0.75rem; font-weight: 600;">${app.company}</td>
+          <td style="padding: 0.75rem; color: var(--muted);">${app.role}</td>
+          <td style="padding: 0.75rem;"><span class="status-pill ${statusClass}">${app.status}</span></td>
+          <td style="padding: 0.75rem; color: var(--muted); font-size: 0.8rem;">${app.location}</td>
+          <td style="padding: 0.75rem; color: var(--muted); font-size: 0.8rem;">${app.date_applied || ''}</td>
+          <td style="padding: 0.75rem; color: var(--warning); font-weight: 500;">${app.next_step || ''}</td>
+          <td style="padding: 0.75rem;"><a href="#" class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;">Edit</a></td>
+        `;
+        table.appendChild(tr);
+      });
+    });
+
+    // Copy template functionality
+    document.querySelectorAll('.copy-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.parentElement.innerText.replace('Copy', '').trim();
+        navigator.clipboard.writeText(text).then(() => {
+          const original = btn.innerText;
+          btn.innerText = 'Copied!';
+          setTimeout(() => { btn.innerText = original; }, 2000);
+        });
+      });
+    });
+
+    // Checkbox toggle
+    document.querySelectorAll('.check-box').forEach(box => {
+      box.addEventListener('click', () => {
+        box.classList.toggle('done');
+      });
+    });
+
+    // Sidebar active states on scroll
+    const sections = document.querySelectorAll('main > header, main > .dashboard-grid > .card');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 150) {
+          current = section.getAttribute("id");
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

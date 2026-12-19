@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Faizan Job Application Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --fg: #1e293b;
+      --accent: #0284c7;
+      --muted: #64748b;
+      --success: #10b981;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f172a; --fg: #f1f5f9; --accent: #60a5fa; --muted: #94a3b8; --card: #1e293b; --border: #334155; }
+      :root[data-theme="dark"] { --bg: #0f172a; --fg: #f1f5f9; --accent: #60a5fa; --muted: #94a3b8; --card: #1e293b; --border: #334155; }
+    }
+    body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; padding: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+    h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+    .summary { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .app-list { display: grid; gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+    .card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+    .tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 500; margin-right: 4px; }
+    .tag-Applied { background: #d1fae5; color: #059669; }
+    .tag-Wishlist { background: #bfdbfe; color: #1d4ed8; }
+    .tag-Screening { background: #fbbf24; color: #92400e; }
+    .tag-Closed { background: #9ca3af; color: #374151; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
+    .actions { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
+    .btn { flex: 1; padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; border: 1px solid var(--border); background: white; cursor: pointer; }
+    .btn:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn:hover { background: #f1f5f9; }
+    .view-job { color: var(--accent); text-decoration: underline; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Faizan Job Application Dashboard</h1>
+  <div class="summary">Personal application tracker for Muhammad Faizan — Cloud & DevOps Engineer</div>
+
+  <div class="app-list">
+    <!-- Applications loaded inline from CSV -->
+    <div class="card">
+      <h3>Cloud Corp — DevOps Engineer</h3>
+      <div class="tag tag-Applied">Applied</div>
+      <div class="meta">Location: Abu Dhabi, UAE</div>
+      <div class="meta">Date Applied: 2026-12-16</div>
+      <div class="meta">Next Step: Waiting for HR screen</div>
+      <div class="actions">
+        <button class="btn" onclick="window.open('https://example.com/job', '_blank')">View Job</button>
+        <button class="btn" onclick="alert('Marking as next step… (manual update required via CLI)')">Next Step</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="summary" style="margin-top: 2rem; font-size: 0.8rem; color: var(--muted);">
+    • Statuses: Wishlist · Applied · Screening · Interview · Offer · Rejected · Closed<br>
+    • Use <code>python3 main.py status --id N --status STATUS --next-step "…"</code> to update from CLI<br>
+    • Job URLs open in a new tab; application submissions are manual and offline.
+  </p>
+</body>
+</html>
